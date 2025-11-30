@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Exercises - BeFit{% endblock %}
+
+{% block content %}
+<div class="level">
+    <div class="level-left">
+        <div class="level-item">
+            <h1 class="title">Exercises</h1>
+        </div>
+    </div>
+    <div class="level-right">
+        <div class="level-item">
+            <a href="{% url 'exercise_create' %}" class="button is-primary">Create New Exercise</a>
+        </div>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="table is-fullwidth is-striped">
+        <thead>
+            <tr>
+                <th>Exercise Type</th>
+                <th>Session</th>
+                <th>Weight (kg)</th>
+                <th>Series</th>
+                <th>Repetitions</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for exercise in exercises %}
+            <tr>
+                <td>{{ exercise.exercise_type.name }}</td>
+                <td>{{ exercise.session.start_time }}</td>
+                <td>{{ exercise.weight|default:"N/A" }}</td>
+                <td>{{ exercise.series }}</td>
+                <td>{{ exercise.repetitions }}</td>
+                <td>
+                    <div class="buttons">
+                        <a href="{% url 'exercise_detail' exercise.pk %}" class="button is-small is-info">Details</a>
+                        <a href="{% url 'exercise_edit' exercise.pk %}" class="button is-small is-warning">Edit</a>
+                        <a href="{% url 'exercise_delete' exercise.pk %}" class="button is-small is-danger">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No exercises found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

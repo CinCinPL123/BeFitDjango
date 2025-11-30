@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}BeFit{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+</head>
+<body>
+    <nav class="navbar is-primary" role="navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="{% url 'home' %}">BeFit</a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-start">
+                    <a class="navbar-item" href="{% url 'exercisetype_list' %}">Exercise Types</a>
+                    {% if user.is_authenticated %}
+                        <a class="navbar-item" href="{% url 'session_list' %}">Sessions</a>
+                        <a class="navbar-item" href="{% url 'exercise_list' %}">Exercises</a>
+                        <a class="navbar-item" href="{% url 'stats' %}">Statistics</a>
+                    {% endif %}
+                </div>
+                <div class="navbar-end">
+                    {% if user.is_authenticated %}
+                        <span class="navbar-item">Logged in as {{ user.username }}</span>
+                        <a class="navbar-item" href="{% url 'logout' %}">Logout</a>
+                    {% else %}
+                        <a class="navbar-item" href="{% url 'login' %}">Login</a>
+                        <a class="navbar-item" href="{% url 'register' %}">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        {% if messages %}
+            <div class="mb-3">
+                {% for message in messages %}
+                  <div class="notification 
+                      {% if message.tags %}
+                      is-{{ message.tags }}
+                      {% endif %}
+                  ">
+                      {{ message }}
+                  </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <main role="main" class="section">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <footer class="footer mt-6">
+        <div class="content has-text-centered">
+            &copy; 2025 - BeFit
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const burger = document.querySelector('.navbar-burger');
+            const menu = document.querySelector('#navbarMenu');
+            if (burger && menu) {
+                burger.addEventListener('click', () => {
+                    burger.classList.toggle('is-active');
+                    menu.classList.toggle('is-active');
+                });
+            }
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

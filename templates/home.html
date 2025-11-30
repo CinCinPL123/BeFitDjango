@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Home - BeFit{% endblock %}
+
+{% block content %}
+<div class="hero is-info">
+    <div class="hero-body">
+        <p class="title">
+            Welcome to BeFit
+        </p>
+        <p class="subtitle">
+            Track your fitness journey
+        </p>
+    </div>
+</div>
+
+<div class="section">
+    <div class="columns">
+        <div class="column">
+            <div class="box">
+                <h2 class="title is-4">Exercise Types</h2>
+                <p>Browse and manage exercise types</p>
+                <a href="{% url 'exercisetype_list' %}" class="button is-primary mt-3">View Exercise Types</a>
+            </div>
+        </div>
+        {% if user.is_authenticated %}
+        <div class="column">
+            <div class="box">
+                <h2 class="title is-4">Training Sessions</h2>
+                <p>Track your training sessions</p>
+                <a href="{% url 'session_list' %}" class="button is-primary mt-3">View Sessions</a>
+            </div>
+        </div>
+        <div class="column">
+            <div class="box">
+                <h2 class="title is-4">Statistics</h2>
+                <p>View your workout statistics</p>
+                <a href="{% url 'stats' %}" class="button is-primary mt-3">View Stats</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

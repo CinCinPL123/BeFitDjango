@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Exercise Types - BeFit{% endblock %}
+
+{% block content %}
+<div class="level">
+    <div class="level-left">
+        <div class="level-item">
+            <h1 class="title">Exercise Types</h1>
+        </div>
+    </div>
+    <div class="level-right">
+        <div class="level-item">
+            {% if perms.workouts.add_exercisetype %}
+            <a href="{% url 'exercisetype_create' %}" class="button is-primary">Create New Exercise Type</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="table is-fullwidth is-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for exercise_type in exercise_types %}
+            <tr>
+                <td>{{ exercise_type.name }}</td>
+                <td>
+                    <div class="buttons">
+                        <a href="{% url 'exercisetype_detail' exercise_type.pk %}"
+                            class="button is-small is-info">Details</a>
+                        {% if perms.workouts.change_exercisetype %}
+                        <a href="{% url 'exercisetype_edit' exercise_type.pk %}"
+                            class="button is-small is-warning">Edit</a>
+                        {% endif %}
+                        {% if perms.workouts.delete_exercisetype %}
+                        <a href="{% url 'exercisetype_delete' exercise_type.pk %}"
+                            class="button is-small is-danger">Delete</a>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No exercise types found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

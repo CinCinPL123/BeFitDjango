@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics - BeFit{% endblock %}
+
+{% block content %}
+<h1 class="title">Workout Statistics (Last 4 Weeks)</h1>
+
+<div class="box">
+    <div class="table-container">
+        <table class="table is-fullwidth is-striped">
+            <thead>
+                <tr>
+                    <th>Exercise Type</th>
+                    <th>Execution Count</th>
+                    <th>Total Repetitions</th>
+                    <th>Average Weight (kg)</th>
+                    <th>Max Weight (kg)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in statistics %}
+                <tr>
+                    <td>{{ stat.exercise_type__name }}</td>
+                    <td>{{ stat.execution_count }}</td>
+                    <td>{{ stat.total_repetitions }}</td>
+                    <td>{{ stat.average_weight|default:"N/A"|floatformat:2 }}</td>
+                    <td>{{ stat.max_weight|default:"N/A"|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No statistics available for the last 4 weeks.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

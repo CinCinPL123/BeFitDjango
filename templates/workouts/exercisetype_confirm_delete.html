@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Exercise Type - BeFit{% endblock %}
+
+{% block content %}
+<h1 class="title">Delete Exercise Type</h1>
+
+<div class="box">
+    <div class="notification is-warning">
+        <p>Are you sure you want to delete the exercise type "{{ exercise_type.name }}"?</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="field is-grouped">
+            <div class="control">
+                <button type="submit" class="button is-danger">Delete</button>
+            </div>
+            <div class="control">
+                <a href="{% url 'exercisetype_list' %}" class="button is-light">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

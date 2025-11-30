@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ exercise_type.name }} - BeFit{% endblock %}
+
+{% block content %}
+<h1 class="title">{{ exercise_type.name }}</h1>
+
+<div class="box">
+    <div class="content">
+        <p><strong>Name:</strong> {{ exercise_type.name }}</p>
+    </div>
+
+    <div class="buttons">
+        {% if perms.workouts.change_exercisetype %}
+        <a href="{% url 'exercisetype_edit' exercise_type.pk %}" class="button is-warning">Edit</a>
+        {% endif %}
+        {% if perms.workouts.delete_exercisetype %}
+        <a href="{% url 'exercisetype_delete' exercise_type.pk %}" class="button is-danger">Delete</a>
+        {% endif %}
+        <a href="{% url 'exercisetype_list' %}" class="button is-light">Back to List</a>
+    </div>
+</div>
+{% endblock %}

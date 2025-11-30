@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}{% if exercise %}Edit{% else %}Create{% endif %} Exercise - BeFit{% endblock %}
+
+{% block content %}
+<h1 class="title">{% if exercise %}Edit{% else %}Create{% endif %} Exercise</h1>
+
+<div class="box">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="field">
+            <label class="label">{{ field.label }}</label>
+            <div class="control">
+                {% if field.name == 'session' or field.name == 'exercise_type' %}
+                <div class="select is-fullwidth">
+                    {% render_field field class="input" %}
+                </div>
+                {% else %}
+                {% render_field field class="input" %}
+                {% endif %}
+            </div>
+            {% if field.errors %}
+            {% for error in field.errors %}
+            <p class="help is-danger">{{ error }}</p>
+            {% endfor %}
+            {% endif %}
+        </div>
+        {% endfor %}
+        <div class="field is-grouped">
+            <div class="control">
+                <button type="submit" class="button is-primary">Save</button>
+            </div>
+            <div class="control">
+                <a href="{% url 'exercise_list' %}" class="button is-light">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Training Sessions - BeFit{% endblock %}
+
+{% block content %}
+<div class="level">
+    <div class="level-left">
+        <div class="level-item">
+            <h1 class="title">Training Sessions</h1>
+        </div>
+    </div>
+    <div class="level-right">
+        <div class="level-item">
+            <a href="{% url 'session_create' %}" class="button is-primary">Create New Session</a>
+        </div>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="table is-fullwidth is-striped">
+        <thead>
+            <tr>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for session in sessions %}
+            <tr>
+                <td>{{ session.start_time }}</td>
+                <td>{{ session.end_time|default:"In progress" }}</td>
+                <td>
+                    <div class="buttons">
+                        <a href="{% url 'session_detail' session.pk %}" class="button is-small is-info">Details</a>
+                        <a href="{% url 'session_edit' session.pk %}" class="button is-small is-warning">Edit</a>
+                        <a href="{% url 'session_delete' session.pk %}" class="button is-small is-danger">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No sessions found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

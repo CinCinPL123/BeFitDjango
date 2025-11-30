@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Session Details - BeFit{% endblock %}
+
+{% block content %}
+<h1 class="title">Training Session Details</h1>
+
+<div class="box">
+    <div class="content">
+        <p><strong>Start Time:</strong> {{ session.start_time }}</p>
+        <p><strong>End Time:</strong> {{ session.end_time|default:"In progress" }}</p>
+        <p><strong>Created by:</strong> {{ session.created_by.username }}</p>
+    </div>
+
+    <div class="buttons">
+        <a href="{% url 'session_edit' session.pk %}" class="button is-warning">Edit</a>
+        <a href="{% url 'session_delete' session.pk %}" class="button is-danger">Delete</a>
+        <a href="{% url 'session_list' %}" class="button is-light">Back to List</a>
+    </div>
+</div>
+{% endblock %}
